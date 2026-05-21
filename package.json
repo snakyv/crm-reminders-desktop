@@ -1,0 +1,58 @@
+{
+  "name": "crm-reminders",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:vite": "vite --host 127.0.0.1",
+    "dev": "concurrently -k \"npm run dev:vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "vite build",
+    "electron:rebuild": "electron-rebuild -f -w sqlite3",
+    "dist": "npm run build && electron-builder",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@quasar/extras": "latest",
+    "pinia": "latest",
+    "quasar": "latest",
+    "sqlite3": "latest",
+    "vue": "latest",
+    "vue-router": "latest"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "latest",
+    "@quasar/vite-plugin": "latest",
+    "@vitejs/plugin-vue": "latest",
+    "concurrently": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "sass": "latest",
+    "vite": "latest",
+    "vitest": "latest",
+    "wait-on": "latest"
+  },
+  "build": {
+    "appId": "com.lab.crm.reminders",
+    "productName": "CRM Reminders",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sqlite3/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
